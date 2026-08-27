@@ -43,6 +43,3 @@ The scripts intentionally do not recreate unavailable synthetic dashboard inputs
 5. `05_train_random_forest.py` — train/evaluate temporally split Random Forest models.
 6. `06_project_scenarios.py` — prepare RCP-style scenario inputs for a validated model.
 
-## Important limitations
-
-Do not treat the results as direct field confirmation. The project lacks paired high-frequency in-situ validation, direct local TA/DIC calibration, and biological-response measurements. Scenario outputs use static habitat assumptions and empirical-model extrapolation. See the limitations and future-scope sections in [`PIPELINE.md`](PIPELINE.md).
