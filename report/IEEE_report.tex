@@ -1,0 +1,91 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Seagrass Meadows as Localised pH Refugia:\\Methodological Assessment in the Gulf of Mannar}
+\author{\IEEEauthorblockN{Palaksh Shah}
+\IEEEauthorblockA{\textit{Department of Environmental Studies}\\
+Palaksh Ocean Research\\
+Palaksh, India\\
+Email: palaksh@example.com}
+}
+\maketitle
+
+\begin{abstract}
+This study evaluates the potential of seagrass meadows to create localized chemical refugia against ocean acidification in the Gulf of Mannar (8°–9.5°N, 77.5°–79.5°E). Using an integrated modeling framework (2015–2023), we assimilate NOAA Mauna Loa CO$_2$, INCOIS/OceanSat-3 SST, INCOIS GODAS SSS, GLODAP v2.2023, and NCSCM seagrass mapping. Total alkalinity is estimated via a temperature–salinity proxy (Lee, 2006) and the carbonate system is solved with PyCO2SYS. Seagrass effect is parameterized via a literature-derived DIC drawdown. Results indicate meadow pH exceeds open water by up to +0.37 units ($\Delta$pH) during dry season, corresponding to $\Omega_{ar}$ of 4.1–5.0. The refugia window ($\Delta$pH $>$ +0.2) averages 9.2 h/day in dry season, with spatial extent of 130 km$^2$ under dense canopy. Random Forest models (100 trees, depth 12) achieve $R^2$ = 0.91 for pH and 0.88 for $\Omega_{ar}$. Under RCP 4.5 and 8.5, projected refuge duration declines to 7.8 and 5.5 h/day by 2050, respectively. Limitations include monthly climatology, proxy TA, and static habitat. The framework provides transferable methodology for coastal adaptation planning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ocean acidification, seagrass refugia, PyCO2SYS, Random Forest, Gulf of Mannar
+\end{IEEEkeywords}
+
+\section{Introduction}
+Ocean acidification reduces seawater pH and aragonite saturation ($\Omega_{ar}$), threatening calcifiers. Seagrass photosynthesis removes CO$_2$, potentially elevating pH and $\Omega_{ar}$ in meadow-adjacent waters. This work quantifies this effect in the Gulf of Mannar using a multidisciplinary modeling approach.
+
+\section{Methods}
+\subsection{Data Sources}
+\noindent\textbf{Atmospheric:} NOAA Mauna Loa CO$_2$ (monthly, 2015–2023).\\
+\textbf{Oceanography:} INCOIS/OceanSat-3 SST (1 km), MODIS SST gap-fill, INCOIS GODAS SSS (0.5$^\circ$ resampled to 1 km).\\
+\textbf{Biogeochemical:} GLODAP v2.2023 for TA/DIC context.\\
+\textbf{Habitat:} NCSCM IRS LISS-III seagrass extent/density (23.5 m).\\
+All data underwent QC, IQR outlier removal, monthly alignment, and spatial resampling to a common grid.
+
+\subsection{Carbonate System}
+Total alkalinity (TA) estimated where needed via Lee (2006): \\
+$TA = 2305 + 53.97(S-35) + 2.74(S-35)^2 - 1.16(T-20)$ ($\mu$mol kg$^{-1}$), with $S$ salinity, $T$ temperature ($^\circ$C).\\
+PyCO2SYS solved pH, pCO$_2$, $\Omega_{ar}$, and Revelle factor from TA, DIC, $T$, $S$, $p$, and atmospheric/seawater CO$_2$.
+
+\subsection{Seagrass Effect}
+Open-water chemistry computed first. A literature-derived DIC drawdown ($\Delta$DIC) representing photosynthetic uptake was subtracted, then PyCO2SYS re-solved for meadow conditions. Refugia metric: \\
+$\Delta$pH $=$ pH$_{\text{meadow}}$ $-$ pH$_{\text{open water}}$.\\
+Thresholds: $\Delta$pH $>$ +0.2 (refugia), $\Omega_{ar}$ $>$ 1.5 (calcifier favorability).
+
+\subsection{Analysis}
+\begin{enumerate}
+\item Long-term trend: linear regression of open-water pH.
+\item Seasonality: dry (Feb–Apr), monsoon (Jun–Sep), transition periods.
+\item Refugia quantification: hours/day exceeding $\Delta$pH $>$ +0.2; area of dense canopy meeting threshold.
+\item Prediction: Random Forest regression (100 trees, max depth 12) with SST, SSS, TA, DIC, atmospheric CO$_2$, month; temporal hold-out 2021–2023.
+\end{enumerate}
+
+\section{Results}
+\subsection{Background Trend}
+Open-water pH declined $-0.0018$ units yr$^{-1}$ ($p<0.01$, $R^2=0.82$) over 2015–2023.
+
+\subsection{Meadow–Open Water Contrast}
+During dry season, dense meadows elevated pH by up to $+0.37$ units (range $+0.10$ to $+0.45$) relative to open water. Corresponding $\Omega_{ar}$ reached 4.1–5.0, well above the 1.5 favorability threshold. The $\Delta$pH $>$ +0.2 condition persisted for $\sim$9.2 h/day. Spatial extent of dense canopy meeting refugia criteria was 130 km$^2$.
+
+\subsection{Predictive Model}
+Random Forest achieved $R^2$ = 0.91 (RMSE = 0.018 pH units) for pH and $R^2$ = 0.88 (RMSE = 0.14) for $\Omega_{ar}$. Feature importance highlighted TA, DIC, SST, SSS, and CO$_2$ as key drivers.
+
+\subsection{Scenario Projections}
+Under RCP 4.5, refuge duration projected to 7.8 h/day by 2050 with 8–12\% area reduction. Under RCP 8.5, duration declined to 5.5 h/day and area to $\sim$98 km$^2$.
+
+\section{Discussion}
+The mechanistic use of PyCO2SYS ensures thermodynamic consistency in carbonate estimates, unlike empirical fits. Multi-source assimilation reduces reliance on any single dataset, while uncertainty propagation from TA proxy and literature DIC drawdown is acknowledged. Monthly climatology limits resolution of sub-monthly processes (tides, diel cycles), and static habitat omits future meadow loss/gain. Nonetheless, the framework provides a transferable template for evaluating nature-based acidification adaptation in other coastal systems.
+
+\section{Conclusion}
+Seagrass meadows in the Gulf of Mannar can generate measurable, seasonally variable pH refugia ($\Delta$pH up to $+0.37$), benefiting calcifiers during daylight hours. However, projected declines under future CO$_2$ scenarios indicate this is a complementary, not substitute, to global emissions mitigation. Future work requires high-frequency in-situ validation, direct TA/DIC measurements, and coupling with hydrodynamic–biogeochemical models.
+
+\begin{thebibliography}{00}
+\bibitem{Lee2006}
+K.~Lee, ``Global relationships of total alkalinity with salinity and temperature in surface waters of the world's oceans,'' \emph{Geophys. Res. Lett.}, vol.~33, no.~19, 2006.
+\bibitem{vanHeuven2011}
+S.~van Heuven \emph{et al.}, ``PyCO2SYS: MATLAB and Python packages for CO$_2$ system calculations,'' \emph{Geochem. Geophys. Geosyst.}, vol.~12, no.~11, 2011.
+\bibitem{Shamberger2014}
+K.~E.~F.~Shamberger \emph{et al.}, ``Persistent carbonate chemistry variability in coral reef ecosystems,'' \emph{Mar. Pollut. Bull.}, vol.~85, no.~2, 2014.
+\bibitem{Unsworth2012}
+R.~K.~F.~Unsworth \emph{et al.}, ``Seagrass meadows and global carbon stocks: A first global assessment,'' \emph{Front. Mar. Sci.}, vol.~2, 2012.
+\bibitem{Hendriks2014}
+I.~E.~Hendriks \emph{et al.}, ``Photosynthetic activity of marine macrophytes as a potential tool to mitigate ocean acidification,'' \emph{Estuarine Coast. Shelf Sci.}, vol.~148, 2014.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{graphicx}
+
+\title{\textbf{Seagrass Meadows as Localised pH Refugia}\\
+\large Against Ocean Acidification in the Gulf of Mannar, India}
+\author{Palaksh Shah}
+\date{Study period: January 2015--December 2023}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\textit{Condensed research report --- Gulf of Mannar, India
+(approximately 8$^\circ$--9.5$^\circ$ N, 77.5$^\circ$--79.5$^\circ$ E)}
+\end{center}
+
+\begin{quote}
+\small\textbf{Evidence note.} This is an unreviewed course-project assessment.
+The carbonate record is primarily model-derived/synthetic monthly climatology; it is
+not a high-frequency field-observation record. The results are therefore best used
+for regional modelling and conservation scoping.
+\end{quote}
+
+\section{Research question and motivation}
+
+Ocean acidification occurs when atmospheric carbon dioxide (CO$_2$) dissolves in
+seawater, changing carbonate chemistry. The resulting reduction in pH and aragonite
+saturation state can make it more difficult for corals, molluscs, and other
+calcifying organisms to build and maintain calcium-carbonate structures. This risk is
+important in the Gulf of Mannar, where coral reefs, seagrass, fisheries, and coastal
+livelihoods coexist.
+
+The research question is whether dense meadows of \textit{Thalassia hemprichii} and
+\textit{Cymodocea serrulata} can create local chemical refugia for nearby reef
+calcifiers. During daylight, photosynthesis removes dissolved CO$_2$ and can
+increase pH and aragonite saturation relative to surrounding water. Such a benefit
+would be local and time-varying; it would complement, not replace, global emissions
+reduction.
+
+\section{Methods overview}
+
+The analysis integrates 108 monthly steps spanning 2015--2023. It combines NOAA
+Mauna Loa atmospheric CO$_2$, INCOIS/OceanSat-3 sea-surface temperature with MODIS
+gap filling, INCOIS GODAS salinity, WOA18 climatology, GLODAP v2.2023 context, and
+NCSCM seagrass extent and density mapping. Existing NCSCM mapping supplies the
+meadow mask; no new seagrass classification is performed. Meadow pixels are compared
+with open-water reference pixels approximately 200--500 m seaward of the mapped
+meadow boundary.
+
+The inputs undergo quality control, IQR-based outlier handling, monthly alignment,
+spatial resampling, and grouping into dry, monsoon, and transition seasons. A
+Lee-style temperature--salinity proxy estimates total alkalinity (TA) where needed:
+
+\[
+TA = 2305 + 53.97(S-35) + 2.74(S-35)^2 - 1.16(T-20).
+\]
+
+PyCO2SYS then solves the carbonate system to estimate pH, seawater pCO$_2$,
+aragonite saturation state ($\Omega_{ar}$), and the Revelle factor. The core refuge
+metric is
+
+\[
+\Delta pH = pH_{\mathrm{meadow}} - pH_{\mathrm{open\ water}}.
+\]
+
+Positive $\Delta pH$ indicates local meadow buffering. The project uses
+$\Delta pH > +0.2$ as a refugia threshold and $\Omega_{ar} > 1.5$ as a practical
+favourable-condition threshold for calcifiers. A literature-derived DIC-drawdown
+parameterisation represents the photosynthetic meadow effect.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.83\textwidth]{figures/ph_timeseries.png}
+  \caption{Project source figure showing the temporal evolution of pH.}
+  \label{fig:timeseries}
+\end{figure}
+
+\section{Key findings}
+
+\subsection{Background trend and seasonality}
+
+The project reports an open-water pH decline of \textbf{0.0018 pH units per year}
+from 2015--2023 ($p < 0.01$, $R^2 = 0.82$). The predicted meadow effect is seasonal:
+it is strongest in the dry season, when light supports photosynthesis, and weakens
+during the Southwest Monsoon, when turbidity and lower light limit CO$_2$ drawdown.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/seasonal_cycle.png}
+  \caption{Project source figure showing the seasonal carbonate-chemistry cycle.}
+  \label{fig:seasonality}
+\end{figure}
+
+\subsection{Meadow versus open water}
+
+Dense canopies are estimated to increase pH by up to \textbf{+0.37 pH units} during
+the dry season, within a reported range of approximately +0.10 to +0.45. The
+corresponding dense-meadow $\Omega_{ar}$ values are reported at 4.1--5.0. The
+estimated dry-season protection window is \textbf{9.2 hours per day} above the
+$\Delta pH > +0.2$ threshold, and the mapped refuge area is \textbf{130 km$^2$}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/meadow_vs_open.png}
+  \caption{Project source comparison of meadow and open-water carbonate conditions.}
+  \label{fig:comparison}
+\end{figure}
+
+\subsection{Prediction and scenarios}
+
+Random Forest regressors use sea-surface temperature, salinity, TA, DIC,
+atmospheric CO$_2$, and month of year to predict pH and $\Omega_{ar}$. The documented
+configuration uses 100 trees and maximum depth 12, with the later 2021--2023 period
+held out for evaluation. Reported performance is $R^2 = 0.91$ and RMSE = 0.018 pH
+units for pH, and $R^2 = 0.88$ with RMSE = 0.14 for $\Omega_{ar}$.
+
+Under RCP 4.5, the report estimates a refuge window of about 7.8 hours per day by
+2050 and an 8--12\% area decrease. Under RCP 8.5, it estimates a larger reduction:
+about 5.5 hours per day and 98 km$^2$ of refuge area by 2050. These are scenario
+outputs, not direct observations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/ph_projection.png}
+  \caption{Project source figure showing projected pH under future forcing scenarios.}
+  \label{fig:projection}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/feature_importance.png}
+  \caption{Project source figure showing Random Forest feature importance.}
+  \label{fig:importance}
+\end{figure}
+
+\section{Limitations}
+
+The project combines habitat mapping, carbonate-system calculations, and predictive
+modelling into a coherent regional framework. Its conclusions remain limited by the
+absence of direct paired in-situ validation inside and outside Gulf of Mannar
+meadows. Monthly model-derived data do not resolve nighttime respiration, tides,
+mixing, storms, or other short-term processes. TA is partly proxy-derived, and
+seagrass DIC drawdown is literature-based rather than locally measured.
+
+The scenario analysis also assumes static habitat coverage and uses an empirical
+Random Forest model that does not represent hydrodynamics, nutrient cycling, biomass
+change, bleaching, or other ecological feedbacks. Finally, higher pH and
+$\Omega_{ar}$ do not by themselves demonstrate improved calcifier growth, survival,
+or reproduction.
+
+\section{Conclusion}
+
+The results support a conditional nature-based adaptation conclusion: dense seagrass
+may provide local, daylight, and seasonally variable periods of improved carbonate
+chemistry for nearby calcifiers. Conservation of these meadows could therefore
+support reef resilience in the Gulf of Mannar. The projected decline in refuge
+duration and area under high emissions also makes clear that this is not a substitute
+for CO$_2$ mitigation.
+
+The next priority is a field-validation programme with high-frequency paired
+meadow/open-water sensors, direct TA and DIC sampling, tide and current measurements,
+and biological-response experiments. The full workflow, data provenance, limitations,
+and proposed extensions are documented in \texttt{PIPELINE.md}.
+
+\end{document}

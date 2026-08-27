@@ -1,0 +1,5 @@
+pandas
+PyCO2SYS
+scikit-learn
+scipy
+joblib
